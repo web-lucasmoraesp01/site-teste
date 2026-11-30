@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const builtAt = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'long', timeStyle: 'short' });
+
+// GitHub Pages não permite headers HTTP próprios: a CSP vai por meta tag (só em produção,
+// para não quebrar o servidor de desenvolvimento). frame-ancestors e HSTS não funcionam por meta.
+const csp = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  'upgrade-insecure-requests',
+].join('; ');
+
+const etapas = [
+  { titulo: 'Projeto criado', texto: 'Astro 7 em modo estático, TypeScript estrito, zero JavaScript no navegador.' },
+  { titulo: 'Pré-voo de segurança', texto: 'Nenhum segredo, arquivo sensível ou arquivo grande enviado ao repositório.' },
+  { titulo: 'Repositório no GitHub', texto: 'Código versionado com e-mail privado nos commits.' },
+  { titulo: 'Deploy automático', texto: 'Cada push na branch main gera um novo build e publica sozinho.' },
+  { titulo: 'HTTPS', texto: 'Certificado gerenciado pelo GitHub Pages.' },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Site de teste · deploy pelo GitHub</title>
+    <meta name="description" content="Página de teste do fluxo completo: código local, GitHub, deploy automático e HTTPS." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" href={`${base}/favicon.ico`} />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <main id="conteudo">
+      <header>
+        <p class="tag"><span class="dot" aria-hidden="true"></span> No ar</p>
+        <h1>Deploy funcionando.</h1>
+        <p class="lead">
+          Esta página saiu do seu computador, passou pelo GitHub e foi publicada
+          automaticamente. Se você está lendo isto, o caminho inteiro funciona.
+        </p>
+      </header>
+
+      <section aria-labelledby="etapas-titulo">
+        <h2 id="etapas-titulo">O que foi verificado</h2>
+        <ol class="etapas">
+          {etapas.map((e, i) => (
+            <li>
+              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{e.titulo}</h3>
+                <p>{e.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="proximo-titulo" class="proximo">
+        <h2 id="proximo-titulo">Para atualizar este site</h2>
+        <p>Edite <code>src/pages/index.astro</code>, depois rode no terminal:</p>
+        <pre><code>git add .
+git commit -m "feat: minha alteração"
+git push</code></pre>
+        <p>Em cerca de um minuto a nova versão está no ar.</p>
+      </section>
+
+      <footer>
+        <p>Build gerado em {builtAt} (horário de Brasília).</p>
+      </footer>
+    </main>
+  </body>
+</html>
